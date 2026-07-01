@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="weather-styles.css">
+</head>
+<body>
+    <div id="weatherApp">
+        <!-- Header -->
+        <header class="header">
+            <h1>🌤️ Weather Dashboard</h1>
+            <div class="header-controls">
+                <button id="darkModeBtn" class="btn-icon">🌙</button>
+                <button id="refreshBtn" class="btn-icon">🔄</button>
+            </div>
+        </header>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="searchInput" 
+                placeholder="Search city name..."
+                class="search-input"
+            >
+            <button id="searchBtn" class="btn-search">Search</button>
+            <button id="locationBtn" class="btn-location">📍 Current Location</button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loadingSpinner" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading weather data...</p>
+        </div>
+
+        <!-- Error State -->
+        <div id="errorMsg" class="error hidden"></div>
+
+        <!-- Main Content -->
+        <main class="main-content" id="mainContent">
+            <!-- Current Weather Card -->
+            <section class="current-weather">
+                <div class="city-header">
+                    <div>
+                        <h2 id="cityName">-</h2>
+                        <p id="weatherDescription">-</p>
+                        <p id="lastUpdated" class="last-updated">-</p>
+                    </div>
+                    <div class="weather-icon-large">
+                        <img id="weatherIcon" src="" alt="weather icon">
+                    </div>
+                </div>
+
+                <div class="temperature-display">
+                    <div class="temp-main">
+                        <span id="currentTemp">-</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="temp-range">
+                        <div>High: <span id="maxTemp">-</span>°</div>
+                        <div>Low: <span id="minTemp">-</span>°</div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-card">
+                        <span class="detail-label">Feels Like</span>
+                        <span class="detail-value" id="feelsLike">-</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="humidity">-</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-label">Wind Speed</span>
+                        <span class="detail-value" id="windSpeed">-</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-label">Pressure</span>
+                        <span class="detail-value" id="pressure">-</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-label">UV Index</span>
+                        <span class="detail-value" id="uvIndex">-</span>
+                    </div>
+                    <div class="detail-card">
+                        <span class="detail-label">Visibility</span>
+                        <span class="detail-value" id="visibility">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5-Day Forecast -->
+            <section class="forecast-section">
+                <h3>5-Day Forecast</h3>
+                <div class="forecast-container" id="forecastContainer">
+                    <!-- Forecast cards will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Hourly Forecast -->
+            <section class="hourly-section">
+                <h3>Hourly Forecast (Next 24 Hours)</h3>
+                <div class="hourly-container" id="hourlyContainer">
+                    <!-- Hourly cards will be inserted here -->
+                </div>
+            </section>
+
+            <!-- Recent Searches -->
+            <section class="recent-searches">
+                <h3>Recent Searches</h3>
+                <div id="recentSearchesContainer" class="recent-list">
+                    <!-- Recent searches will be inserted here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="weather-script.js"></script>
+</body>
+</html>
