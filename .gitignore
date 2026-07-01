@@ -1,0 +1,18 @@
+# Gradle files
+.gradle/
+build/
+
+# Kotlin/Java
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Logs
+*.log
